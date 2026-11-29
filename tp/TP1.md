@@ -578,7 +578,7 @@ class TaskListFragment : Fragment {
 
 </aside>
 
-- En utilisant un `Intent` **implicite**, ajouter la possibilité de partager du texte **vers les autres applications** (avec un `OnLongClickListener` sur les tâches par ex ou bien avec un bouton dans la vue formulaire) ([Documentation](https://developer.android.com/training/sharing/send))
+- En utilisant un `Intent` **implicite**, ajouter la possibilité de partager du texte **vers les autres applications** avec un autre bouton ([Documentation](https://developer.android.com/training/sharing/send))
 
 ## Changements de configuration
 

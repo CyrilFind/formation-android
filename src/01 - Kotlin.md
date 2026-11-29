@@ -75,7 +75,7 @@ val name: String = user?.name ?: "none"
 
 // let: extension qui permet de manipuler une instance dans une lambda
 // souvent utilisé avec des instances nullables
-val name: String = user?.let { it.name } ?: "none"
+val name: String = user?.let { notNullUser -> notNullUser.name } ?: "none"
 ```
 
 ⚠️ `@Nullable` pour l'interopérabilité avec Java
@@ -145,6 +145,13 @@ fun add(
 
 // short syntax
 fun add(first: Int, second: Int) = first + second
+
+// default arguments
+fun multiply(first: Int, second: Int = 1) = first * second
+multiply(2) // 2
+multiply(2, 3) // 6
+multiply(second = 2, first = 3) // 6
+
 ```
 
 ## Classes
@@ -285,8 +292,13 @@ fun applyToSelf(number: Int, operation: (Int, Int) -> Int) {
 applyToSelf(4, add) // 8
 applyToSelf(3) { a, b -> a * b } // 9
 
+// it: default name for the single argument of a lambda
+list.forEach { element -> element.doSomething() }
+list.forEach { it.doSomething() }
+
 // for Single Abstract Method (SAM) interface
 button.setOnClickListener { view -> ... }
+
 ```
 
 ## Delegates

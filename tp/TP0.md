@@ -113,8 +113,11 @@ Pour prendre en main les bases du langage, avec qq indices:
 - [Lambdas](https://play.kotlinlang.org/koans/Introduction/Lambdas/Task.kt)
 
 ```kotlin
-val isEven = number % 2 == 0 // check division par 2
+// check divisibilité par 2
+val isEven = number % 2 == 0
+// paramètre explicite avec `
 val lambdaWithExplicitParam = { explicitParam -> explicitParam == 42 }
+// 'it' est le nom implicite en cas de paramètre unique
 val lambdaWithImplicitParam = { it == 42 }
 ```
 
@@ -162,7 +165,7 @@ Quelques idées d'applications:
 - Traqueur de films, séries, jeux, etc
 - Jeux à UI simple: Quiz, Memory, Wordle, Food Guessr, etc
 
-Si vous avex un mac et/ou un iPhone (ou juste si ça vous intéresse) on fera du Kotlin Mutliplatform afin de pouvoir lancer votre app également sur iOS !
+Si vous avez un mac et/ou un iPhone (ou juste si ça vous intéresse) on fera du Kotlin Mutliplatform afin de pouvoir lancer votre app également sur iOS !
 
 Exemples d'années précédentes:
 
