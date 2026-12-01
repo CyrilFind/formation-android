@@ -144,10 +144,10 @@ Vous aurez ensuite environ 1 semaine pour peaufiner votre projet avant que j'év
 Barême approximatif:
 
 - TP1/TP3/TP3 /6 + bonus pour les étapes finales de chaque TP
-- TP4: projet perso complet /10
+- TP4/TP5: projet perso complet /10
 - Qualité globale du code et architecture /3
 - UI/UX correcte: joli, utilisable, navigation facile /1
-- malus si je dois redemander un accès, de recommiter des fichiers manquants, si je dois bricoler le code pour que ça compile / -1
+- malus si je dois redemander un accès, de re-commiter des fichiers manquants, si je dois bricoler le code pour que ça compile / -1
 
 ⚠️ ⚠️ ⚠️ Pour éviter les malus: je vous conseille de tester de pull votre propre projet dans un nouveau dossier et de compiler pour être sûrs que tout ira bien quand je ferai de même ! ⚠️ ⚠️ ⚠️
 
@@ -155,9 +155,6 @@ Faites une capture video de présentation rapide de chacune de vos fonctionnalit
 
 - Renseignez le document de suivi (google spreadsheet): soit en un seul projet soit en 2, sur un seul repo ou sur 2, comme vous préférez.
 
-- Écrivez un README.md COURT (ne générez pas par IA ça se voit) listant ce que vous avez réalisé
+- Écrivez un README.md **COURT** (ne générez pas par IA) listant simplement ce que vous avez réalisé en résumé.
 
-- Ajoutez aussi une capture vidéo de démonstration:
-Vous pouvez utiliser l'outil de capture d'android studio pour ça:
-
-![Capture Video](/assets/video_capture.png)
+- Ajoutez aussi une courte vidéo de démonstration (moins d'une minute), l'outil de capture d'android studio est pratique pour ça: ![Capture Video](/assets/video_capture.png)
