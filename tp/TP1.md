@@ -379,7 +379,7 @@ private val taskList = List(100) { index ->
 
 ## ViewBinding
 
-Utiliser le `ViewBinding` ([documentation](https://developer.android.com/topic/libraries/view-binding) / [slides](../../slides/03%20-%20Views.html#9)) dans `TaskListFragment`:
+Utiliser le `ViewBinding` ([documentation](https://developer.android.com/topic/libraries/view-binding) / [slides](../../slides/03%20-%20Views.html#10)) dans `TaskListFragment`:
 
 - changez le `inflate` pour récupérer une instance de type `XxxBinding`
 - remplacez les `findViewByIds` par des calls direct du genre `binding.myViewId`
