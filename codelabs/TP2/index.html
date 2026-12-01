@@ -195,7 +195,9 @@ val green = Color.GREEN // Views
       </google-codelab-step>
     
       <google-codelab-step label="Suppression d&#39;éléments" duration="0">
-        <p>Ajoutez un bouton de suppression dans chaque élément et faites sorte qu&#39;il fonctionne Pour avoir un item avec le texte à gauche et le bouton tout à droite vous pouvez utiliser une <code>Row</code> avec <code>horizontalArrangement = Arrangement.SpaceBetween</code> ou bien un <code>Spacer(modifier = Modifier.weight(1f))</code> entre les 2 éléments.</p>
+        <ul>
+<li>Ajoutez un <code>IconButton</code> de suppression dans chaque élément et faites sorte qu&#39;il fonctionne Pour avoir un item avec le texte à gauche et le bouton tout à droite vous pouvez utiliser une <code>Row</code> avec <code>horizontalArrangement = Arrangement.SpaceBetween</code> ou bien un <code>Spacer(modifier = Modifier.weight(1f))</code> entre les 2 éléments.</li>
+</ul>
 
 
       </google-codelab-step>
@@ -256,6 +258,23 @@ fun App() {
 }
 </code></pre>
 <ul>
+<li>Dans <code>App()</code>, faites en sorte que ce clic navigue bien:</li>
+</ul>
+<pre><code language="language-kotlin" class="language-kotlin">// Pour naviguer vers l&#39;écran détail, on l&#39;ajoute à l&#39;historique:
+backStack.add(DetailNavScreen(...))
+</code></pre>
+<ul>
+<li>Ajoutez un bouton &#34;OK&#34; dans <code>DetailScreen</code> qui permet de revenir en arrière:</li>
+</ul>
+<pre><code language="language-kotlin" class="language-kotlin">// Pour revenir en arrière, on enlève le dernier écran de l&#39;historique:
+backStack.removeLastOrNull()
+</code></pre>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Composants" duration="0">
+        <ul>
 <li>Extraire un composant <code>TaskItem</code> pour la partie qui affiche chaque item et faire en sorte qu&#39;au clic sur un item, on remonte un event onClick qui permettra de naviguer vers l&#39;écran détail:</li>
 </ul>
 <pre><code language="language-kotlin" class="language-kotlin">@Composable
@@ -289,17 +308,8 @@ fun Login(modifier: Modifier = Modifier) {
 </code></pre>
 </aside>
 <ul>
-<li>Dans <code>App()</code>, faites en sorte que ce clic navigue bien:</li>
+<li>Créez (ou complétez) une <code>@Preview</code> pour: le composant TaskItem, l&#39;écran de détail et l&#39;écran de liste</li>
 </ul>
-<pre><code language="language-kotlin" class="language-kotlin">// Pour naviguer vers l&#39;écran détail, on l&#39;ajoute à l&#39;historique:
-backStack.add(DetailNavScreen(...))
-</code></pre>
-<ul>
-<li>Ajoutez un bouton &#34;OK&#34; dans <code>DetailScreen</code> qui permet de revenir en arrière:</li>
-</ul>
-<pre><code language="language-kotlin" class="language-kotlin">// Pour revenir en arrière, on enlève le dernier écran de l&#39;historique:
-backStack.removeLastOrNull()
-</code></pre>
 
 
       </google-codelab-step>

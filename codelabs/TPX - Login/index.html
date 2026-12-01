@@ -40,7 +40,9 @@
       </google-codelab-step>
     
       <google-codelab-step label="OAuth" duration="0">
-        <aside class="special"><p><a href="https://en.wikipedia.org/wiki/OAuth" target="_blank">OAuth</a> est un protocole d&#39;authentification sécurisé utilisé par de nombreux services. Il y a plusieurs étapes, mais en gros:</p>
+        <aside class="warning"><p>Cette étape est à titre d&#39;exemple, selon l&#39;API que vous utilisez, il se peut que vous ayez un autre type d&#39;authentification, plus simple ou plus complexe, je vous aiderai à l&#39;implémenter si besoin.</p>
+</aside>
+<aside class="special"><p><a href="https://en.wikipedia.org/wiki/OAuth" target="_blank">OAuth</a> est un protocole d&#39;authentification sécurisé utilisé par de nombreux services. Il y a plusieurs étapes, mais en gros:</p>
 <ol type="1">
 <li>on requête un &#34;authorization endpoint&#34; en fournissant des identifiants en tant que client tiers (client id et secret) et des paramètres pour spécifier de quelles resources on a besoin (scopes)</li>
 <li>l&#39;utilisateur se connecte et accepte (il voit les resources demandées)</li>
@@ -83,8 +85,8 @@ val oAuthClient = OpenIdConnectClient {
         tokenEndpoint = &#34;https://todoist.com/oauth/access_token&#34;
     }
 
-    clientId = &#34;a9400191c656400fb31a043e530c5522&#34;
-    clientSecret = &#34;198815c02ac94f029a00338135a45123&#34;
+    clientId = &#34;&lt;CLIENT_ID&gt;&#34;
+    clientSecret = &#34;&lt;CLIENT_SECRET&gt;&#34;
     scope = &#34;task:add,data:read_write,data:delete&#34;
     redirectUri = &#34;https://cyrilfind.kodo/redirect_uri&#34;
 }

@@ -1,0 +1,17 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-01T00:20:02Z",
+  "id": "TP5",
+  "duration": 0,
+  "title": "TP 5: Sujets d'exploration",
+  "summary": "",
+  "source": "tp/TP5.md",
+  "theme": "",
+  "status": null,
+  "category": null,
+  "tags": [],
+  "url": "TP5"
+}

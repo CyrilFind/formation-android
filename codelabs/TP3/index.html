@@ -304,9 +304,9 @@ LaunchedEffect(Unit) { // ici on est dans un scope &#34;suspend&#34;
   }
 
   // à compléter plus tard:
-  fun add(task: Task) {}
-  fun edit(task: Task) {}
-  fun remove(task: Task) {}
+  fun create(task: Task) {}
+  fun update(task: Task) {}
+  fun delete(task: Task) {}
 }
 </code></pre>
 
@@ -343,6 +343,21 @@ fun ListScreen(
   val state by viewModel.tasksStateFlow.collectAsStateWithLifecycle()
 }
 </code></pre>
+<ul>
+<li>Votre @Preview va casser car elle ne peut pas avoir de ViewModel donc adaptez en créant un sous composant avec une valeur de <code>state</code> constant:</li>
+</ul>
+<pre><code language="language-kotlin" class="language-kotlin">@Composable
+fun TaskList(
+  items: List&lt;Task&gt;,
+  modifier: Modifier = Modifier,
+) {}
+
+@Preview
+@Composable
+fun TaskListPreview() {
+  // ...
+}
+</code></pre>
 
 
       </google-codelab-step>
@@ -365,7 +380,7 @@ suspend fun delete(@... id: String): Response&lt;Unit&gt;
     
       <google-codelab-step label="Suppression, Ajout, Édition" duration="0">
         <ul>
-<li>Inspirez vous du fonctionnement de <code>refresh()</code> pour ajouter toutes les autres actions avec le serveur dans le VM, par ex pour l&#39;édition:</li>
+<li>Inspirez vous du fonctionnement de <code>refresh()</code> pour ajouter toutes les autres actions avec le serveur dans le ViewModel, par ex pour l&#39;édition:</li>
 </ul>
 <pre><code language="language-kotlin" class="language-kotlin">fun update(task: Task) {
   viewModelScope.launch {
@@ -384,7 +399,8 @@ suspend fun delete(@... id: String): Response&lt;Unit&gt;
 }
 </code></pre>
 <ul>
-<li>Supprimez la <code>taskList</code> locale dans l&#39;écran de la Liste et vérifier que vous avez bien tout remplacé par des appels au VM (et donc au serveur), il ne doit rester plus qu&#39;un seul endroit où vous mettez à jour l&#39;adapter: dans le <code>.collect { }</code></li>
+<li>Supprimez la <code>taskList</code> locale dans l&#39;écran de la Liste et vérifier que vous avez bien tout remplacé par des appels au VM (et donc au serveur)</li>
+<li>Ajoutez la fonctionnalité d&#39;édition à votre nouvel écran de détail</li>
 </ul>
 
 
@@ -428,12 +444,6 @@ suspend fun delete(@... id: String): Response&lt;Unit&gt;
 
       </google-codelab-step>
     
-      <google-codelab-step label="Compléter" duration="0">
-        <p>Ajoutez une &#34;checkbox&#34; qui marque votre tâche comme terminée avec toute la logique, le call API, etc</p>
-
-
-      </google-codelab-step>
-    
       <google-codelab-step label="Architecture" duration="0">
         <p>Toute la logique étant extraite dans le ViewModel, elle peut être partagée avec votre ancien écran listant les tâches puisque qu&#39;il fait la même chose.</p>
 <p>Adaptez donc tout ça dans <code>TaskListFragment</code> en utilisant le même ViewModel, indices pour commencer:</p>
@@ -445,12 +455,17 @@ viewModel.refresh() // on demande de rafraîchir les données sans attendre le r
 // Dans onViewCreated()
 lifecycleScope.launch { // on lance une coroutine car `collect` est `suspend`
     viewModel.tasksStateFlow.collect { newList -&gt;
-      // cette lambda est exécutée à chaque fois que la liste est mise à jour dans le VM
-      // -&gt; ici, on met à jour la liste dans l&#39;adapter
+      // cette lambda est exécutée à chaque fois que la liste est mise à jour dans le ViewModel
+      // -&gt; ici mettez à jour la liste dans l&#39;adapter (ce doit être le seul endroit)
     }
 }
 </code></pre>
-<p>Vous pouvez également ajouter la fonctionnalité &#34;checkbox&#34;</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Compléter" duration="0">
+        <p>Ajoutez une &#34;checkbox&#34; qui marque votre tâche comme terminée sans la supprimer avec toute la logique, le call API, etc</p>
 
 
       </google-codelab-step>

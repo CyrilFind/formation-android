@@ -1,0 +1,213 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>TP 5: Sujets d&#39;exploration</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="TP5"
+                  title="TP 5: Sujets d&#39;exploration"
+                  environment="web"
+                  feedback-link="">
+    
+      <google-codelab-step label="Injection de Dépendances" duration="0">
+        <p>Implémentez de l&#39;injection de dépendances:</p>
+<ul>
+<li>je recommande <a href="https://insert-koin.io/" target="_blank">Koin</a> (à voir: <a href="https://insert-koin.io/docs/reference/koin-compose/navigation3/#after-navigation-3" target="_blank">intégration avec Navigation3</a>)</li>
+<li>vous pouvez aussi utiliser <a href="https://developer.android.com/training/dependency-injection/hilt-android" target="_blank">Hilt</a></li>
+</ul>
+<p><a href="https://developer.android.com/training/dependency-injection" target="_blank">Documentation Android</a></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Tests" duration="0">
+        <aside class="special"><p>🧑‍🏫 Les tests unitaires sont très importants dans un contexte professionnel: ce sont des petites fonctions qui testent chacune une petite partiw</p>
+</aside>
+<p>Implémentez des tests unitaires:</p>
+<p><a href="https://developer.android.com/training/testing/local-tests" target="_blank">Documentation Android</a></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Permissions" duration="0">
+        <p>Selon votre projet, vous pourriez avoir besoin d&#39;accéder à certaines ressources nécessitant des permissions, notamment des &#34;Runtime Permission&#34;</p>
+<p><a href="https://developer.android.com/guide/topics/permissions" target="_blank">Documentation Android</a></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Caméra" duration="0">
+        <p>Si vous voulez seulement capturer une image ou une vidéo, vous pouvez utiliser un <code>ActivityResultContract</code> avec l&#39;intent système:</p>
+<pre><code language="language-kotlin" class="language-kotlin">val takePicturePreview = rememberLauncherForActivityResult(TakePicturePreview()) { bitmap -&gt;
+  // récupère un bitmap directement (qualité faible)
+}
+takePicturePreview.launch()
+
+private val uri by lazy {
+    contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, ContentValues())
+}
+val takePicture = rememberLauncherForActivityResult(TakePicture()) { success -&gt;
+    // écrit dans le fichier passé en URI (qualité potentiellement élevée)
+}
+takePicture.launch(uri)
+</code></pre>
+<p><a href="https://developer.android.com/training/basics/intents/result#register" target="_blank">Documentation Android</a></p>
+<p>Si vous voulez une intégration plus profond avec la caméra (ex: filtre snapchat), vous pourrez avoir besoin de permissions (voir section &#34;Permissions&#34;) et d&#39;utiliser <a href="https://developer.android.com/media/camera/camerax" target="_blank">CameraX</a></p>
+<p><a href="https://developer.android.com/media/camera/get-started-with-camera" target="_blank">Documentation Android</a></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Accès Fichiers" duration="0">
+        <p>Si vous voulez accéder à des photos, vidéos &#34;au cas par cas&#34;, vous pouvez utiliser <a href="https://developer.android.com/training/data-storage/shared/photo-picker" target="_blank"><code>PhotoPicker</code></a>, par exemple pour une image:</p>
+<pre><code language="language-kotlin" class="language-kotlin">// Registers a photo picker activity launcher in single-select mode.
+val pickMedia = rememberLauncherForActivityResult(PickVisualMedia()) { uri -&gt;
+    if (uri != null) {
+        Log.d(&#34;PhotoPicker&#34;, &#34;Selected URI: $uri&#34;)
+    } else {
+        Log.d(&#34;PhotoPicker&#34;, &#34;No media selected&#34;)
+    }
+}
+
+// Launch the photo picker and let the user choose only images.
+pickMedia.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly))
+</code></pre>
+<p>Pour des cas plus avancés vous aurez peut-être besoin de permissions (voir section &#34;Permissions&#34;) et d&#39;utiliser le <a href="https://developer.android.com/guide/topics/providers/document-provider" target="_blank">Storage Access Framework</a></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Stockage" duration="0">
+        <p>Selon votre projet (si l&#39;API permet seulement de GET par exemple), aidez vous de la documentation pour choisir une solution de stockage de données locale.</p>
+<p><a href="https://developer.android.com/training/data-storage" target="_blank">Documentation Android</a></p>
+<p>Pour les cas simple, par exemple stocker un token, vous pouvez utiliser les <a href="https://developer.android.com/topic/libraries/architecture/datastore#preferences-datastore-dependencies" target="_blank">DataStore Preferences</a> (<a href="https://developer.android.com/topic/libraries/architecture/datastore#compose" target="_blank">exemple Compose</a>)</p>
+<p>Pour des données plus complexes, vous pouvez utiliser <a href="https://developer.android.com/training/data-storage/room" target="_blank">Room</a></p>
+<p>// attention: Room crash quand on change un modele</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Location" duration="0">
+        <p><a href="https://developer.android.com/develop/sensors-and-location/location" target="_blank">Documentation Android</a></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Sensors" duration="0">
+        <p><a href="https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview" target="_blank">Documentation Android</a></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Background" duration="0">
+        <p>Selon votre projet, aidez vous de la documentation pour choisir une solution de travail en arrière-plan.</p>
+<p>Vous pouvez par exemple:</p>
+<ul>
+<li>Envoyer des rappels avec une alarme: <a href="https://developer.android.com/develop/background-work/services/alarms" target="_blank">AlarmManager</a></li>
+<li>télécharger des données quand un wifi est disponible: <a href="https://developer.android.com/develop/background-work/background-tasks/persistent" target="_blank">WorkManager</a></li>
+</ul>
+<p><a href="https://developer.android.com/develop/background-work/background-tasks" target="_blank">Documentation Android</a></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Notifications" duration="0">
+        <p><a href="https://developer.android.com/develop/ui/views/notifications" target="_blank">Documentation Android</a></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Audio/Video" duration="0">
+        <p><a href="https://developer.android.com/media/audio-and-video" target="_blank">Documentation Android</a></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="A11y" duration="0">
+        <p>Gérer l&#39;accessibilité (via <code>TalkBack</code>)</p>
+<p><a href="https://developer.android.com/guide/topics/ui/accessibility/apps" target="_blank">Documentation Android</a></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Graphs" duration="0">
+        <p><a href="https://github.com/patrykandpatrick/vico" target="_blank">Library: Vico</a></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Time" duration="0">
+        <p>Si vous devez manipuler des dates/heures, vous pourrez avoir besoin de <a href="https://github.com/Kotlin/kotlinx-datetime" target="_blank">KotlinX DateTime</a></p>
+<p>Par exemple si votre API renvoie des timestamps, vous pourrez les sérialiser/désérialiser en utilisant le type <code>Instant</code> ou <code>LocalDateTime</code> (voir selon le format)</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Autres" duration="0">
+        <p>Pour toute autre sujets, voyez avec moi !</p>
+<p><a href="https://developer.android.com/get-started/codelabs" target="_blank">Codelabs</a></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Rendu et Barême approximatif" duration="0">
+        <p>Il y aura une démo rapide chaque groupe lors de la dernière séance (5-10min max)</p>
+<p>Vous aurez ensuite environ 1 semaine pour peaufiner votre projet avant que j&#39;évalue le code et le reste.</p>
+<p>Barême approximatif:</p>
+<ul>
+<li>TP1/TP3/TP3 /6 + bonus pour les étapes finales de chaque TP</li>
+<li>TP4: projet perso complet /10</li>
+<li>Qualité globale du code et architecture /3</li>
+<li>UI/UX correcte: joli, utilisable, navigation facile /1</li>
+<li>malus si je dois redemander un accès, de recommiter des fichiers manquants, si je dois bricoler le code pour que ça compile / -1</li>
+</ul>
+<p>⚠️ ⚠️ ⚠️ Pour éviter les malus: je vous conseille de tester de pull votre propre projet dans un nouveau dossier et de compiler pour être sûrs que tout ira bien quand je ferai de même ! ⚠️ ⚠️ ⚠️</p>
+<p>Faites une capture video de présentation rapide de chacune de vos fonctionnalités en quelques minutes à mettre sur le repo git pour que je ne rate rien de ce que vous avez fait !</p>
+<ul>
+<li>Renseignez le document de suivi (google spreadsheet): soit en un seul projet soit en 2, sur un seul repo ou sur 2, comme vous préférez.</li>
+<li>Écrivez un README.md COURT (ne générez pas par IA ça se voit) listant ce que vous avez réalisé</li>
+<li>Ajoutez aussi une capture vidéo de démonstration: Vous pouvez utiliser l&#39;outil de capture d&#39;android studio pour ça:</li>
+</ul>
+<p class="image-container"><img alt="Capture Video" src="img/405b765ca3751d90.png"></p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById("arrow-back").href="/formation-android/codelabs/";
+            document.getElementById("done").href="/formation-android/codelabs/";
+        }, false);
+    </script>
+
+    

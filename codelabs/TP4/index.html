@@ -31,13 +31,11 @@
       <google-codelab-step label="À vous de jouer" duration="0">
         <aside class="special"><p>C&#39;est le moment de commencer votre projet perso, inspirez vous de ce qu&#39;on a fait jusqu&#39;ici et demandez moi de vous aider !</p>
 </aside>
+<p>Créez un nouveau projet Compose: cette fois on va essayer de faire plus proprement même si au tout début ça pourra être un peu brouillon quand vous testerez l&#39;API, quelques conseils:</p>
 <ul>
-<li>Comme précédemment, commencez par créer encore une nouvelle Activity Compose et faites d&#39;elle la &#34;main&#34; dans le Manifest.</li>
-</ul>
-<aside class="warning"><p>⚠️ Ne créez pas un nouveau projet, le but est que vous ayez un seul rendu à m&#39;envoyer à la fin !</p>
-</aside>
-<ul>
-<li>Refaites également un Scaffold avec un bouton dans une <code>TopAppBar</code> contenant un bouton qui retourne à <code>ComposeActivity</code>, un composant principal <code>MyApp()</code>, etc</li>
+<li>bien découper vos fichiers</li>
+<li>garder le code propre et simple, suivez l&#39;archi Screen-VM-Repository</li>
+<li>utiliser des <code>@Preview</code> pour chaque composant (pour les composants &#34;Screen&#34;, créez des sous composants &#34;stateless&#34; avec en en paramètre l&#39;état directement et pas le ViewModel)</li>
 </ul>
 
 
@@ -46,16 +44,16 @@
       <google-codelab-step label="Liste et Internet" duration="0">
         <ul>
 <li>Dans un 1er temps, vous allez de voir afficher une liste d&#39;éléments depuis une API</li>
-<li>Commencez par tester votre API (avec <code>curl</code> par exemple)</li>
+<li>Commencez par tester votre API (avec <code>curl</code> par exemple),</li>
 <li>Vous pouvez récupérer quasiment toute la logique dans <code>Api</code>: Copiez collez le fichier et renommez selon votre Api (ex: FacebookApi)</li>
 <li>Dans la plupart des cas vous aurez juste à changer la <code>baseUrl()</code> et le <code>TOKEN</code></li>
-<li>Si la méthode d&#39;authentification est différente je pourrai vous aider à adapter</li>
+<li>Si la méthode d&#39;authentification est différente je pourrai vous aider à adapter (voir section &#34;Login&#34;)</li>
 </ul>
 
 
       </google-codelab-step>
     
-      <google-codelab-step label="Détails et Édition" duration="0">
+      <google-codelab-step label="Navigation" duration="0">
         <ul>
 <li>Créez une navigation avec <code>NavDisplay</code></li>
 <li>Créez un nouvel écran de détails</li>
@@ -68,8 +66,9 @@ data object ListNavScreen : NavKey
 data class DetailNavScreen(val id: String) : NavKey
 </code></pre>
 <aside class="special"><p>🧑‍🏫 Dans cet exemple, contrairement à précédemment, on passe un ID au lieu de l&#39;objet entier.</p>
-<p>C&#39;est une meilleure pratique, un peu commen en web quand vous cliquez sur un profil le lien est <code>.../profile/1234</code>, il ne contient pas toutes les infos à afficher.</p>
+<p>C&#39;est une meilleure pratique, un peu comme en web quand vous cliquez sur un profil le lien est <code>.../profile/1234</code>, il ne contient pas toutes les infos à afficher.</p>
 <p>Donc ici pour gérer votre écran détail vous allez faire un autre ViewModel, un autre call réseau, etc...</p>
+<p><a href="https://developer.android.com/guide/navigation/navigation-3" target="_blank">Documentation Navigation3</a><a href="https://github.com/android/nav3-recipes" target="_blank">Samples Navigation3</a></p>
 </aside>
 
 
@@ -84,6 +83,8 @@ data class DetailNavScreen(val id: String) : NavKey
     
       <google-codelab-step label="Login" duration="0">
         <p>Si votre projet le permet, ajoutez un parcours de login à votre app pour remplacer le TOKEN en dur dans le code si c&#39;est possible (ou autre méthode d&#39;authentification)</p>
+<p><a href="https://github.com/kalinjul/kotlin-multiplatform-oidc" target="_blank">Library: OpenID Connect</a></p>
+<p><a href="https://github.com/openid/AppAuth-Android" target="_blank">Library: AppAuth</a></p>
 
 
       </google-codelab-step>
@@ -92,110 +93,63 @@ data class DetailNavScreen(val id: String) : NavKey
         <p>Respectez une architecture minimale:</p>
 <ul>
 <li>Écrans Compose: affichage seulement</li>
-<li>ViewModels: map les données en états à afficher et remonte les events</li>
-<li>Repository: requête les webservice et/ou bases de données et map les données</li>
+<li>ViewModels: <ul>
+<li>map les données en états à afficher</li>
+<li>remonte les events et adapte les états à afficher en fonction</li>
 </ul>
-<p><a href="https://developer.android.com/topic/architecture" target="_blank">Doc</a></p>
-
-
-      </google-codelab-step>
-    
-      <google-codelab-step label="Injection de Dépendance" duration="0">
-        <p>Implémentez de l&#39;injection de dépendances avec <a href="https://insert-koin.io/" target="_blank">Koin</a></p>
-<p><a href="https://developer.android.com/training/dependency-injection" target="_blank">Doc</a></p>
-
-
-      </google-codelab-step>
-    
-      <google-codelab-step label="Tests" duration="0">
-        <p>Implémentez des tests unitaires:</p>
-<p><a href="https://developer.android.com/training/testing/local-tests" target="_blank">Doc</a></p>
-
-
-      </google-codelab-step>
-    
-      <google-codelab-step label="Permissions" duration="0">
-        <p>Selon votre projet, vous pourriez avoir besoin d&#39;accéder à certaines ressources nécessitant des permissions, notamment des &#34;Runtime Permission&#34;</p>
-<p><a href="https://developer.android.com/guide/topics/permissions" target="_blank">Doc</a></p>
-
-
-      </google-codelab-step>
-    
-      <google-codelab-step label="Caméra" duration="0">
-        <p><a href="https://developer.android.com/media/camera/get-started-with-camera" target="_blank">Doc</a></p>
-
-
-      </google-codelab-step>
-    
-      <google-codelab-step label="Location" duration="0">
-        <p><a href="https://developer.android.com/develop/sensors-and-location/location" target="_blank">Doc</a></p>
-
-
-      </google-codelab-step>
-    
-      <google-codelab-step label="Sensors" duration="0">
-        <p><a href="https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview" target="_blank">Doc</a></p>
-
-
-      </google-codelab-step>
-    
-      <google-codelab-step label="Stockage" duration="0">
-        <p>Selon votre projet (si l&#39;API permet seulement de GET par exemple), aidez vous de la documentation pour choisir une solution de stockage de données locale (<code>DataStore</code>, <code>Room</code>, etc) adaptée.</p>
-<p><a href="https://developer.android.com/training/data-storage" target="_blank">Doc</a></p>
-
-
-      </google-codelab-step>
-    
-      <google-codelab-step label="Background" duration="0">
-        <p>Selon votre projet, aidez vous de la documentation pour choisir une solution de travail en arrière-plan. Par exemple pour envoyer des notifications, des rappels avec une alarme, télécharger des données, etc</p>
-<p><a href="https://developer.android.com/develop/background-work/background-tasks" target="_blank">Documentation</a></p>
-
-
-      </google-codelab-step>
-    
-      <google-codelab-step label="Audio/Video" duration="0">
-        <p><a href="https://developer.android.com/media/audio-and-video" target="_blank">Documentation</a></p>
-
-
-      </google-codelab-step>
-    
-      <google-codelab-step label="A11y" duration="0">
-        <p>Gérer l&#39;accessibilité (via <code>TalkBack</code>)</p>
-<p><a href="https://developer.android.com/guide/topics/ui/accessibility/apps" target="_blank">Doc</a></p>
-
-
-      </google-codelab-step>
-    
-      <google-codelab-step label="Graphs" duration="0">
-        <p><a href="https://github.com/patrykandpatrick/vico" target="_blank">Lib</a></p>
-
-
-      </google-codelab-step>
-    
-      <google-codelab-step label="Autres" duration="0">
-        <p>Pour toute autre sujets, voyez avec moi !</p>
-<p><a href="https://developer.android.com/get-started/codelabs" target="_blank">Codelabs</a></p>
-
-
-      </google-codelab-step>
-    
-      <google-codelab-step label="Rendu et Barême approximatif" duration="0">
-        <ul>
-<li>TP1: liste en RecyclerView - ajout, suppression, édition, etc / 3</li>
-<li>TP2: liste en Jetpack Compose - ajout, suppression, édition, etc / 3</li>
-<li>TP3: connexion à une API distante, afficher user, ViewModel, etc / 2</li>
-<li>TP4: projet perso complet / 6</li>
-<li>Qualité globale du code et architecture / 3</li>
-<li>UI correcte: un minimum &#34;joli&#34; / 1</li>
-<li>UX correcte: utilisable, navigation facile / 2</li>
-<li>bonus si vous allez au bout de chaque TP / ?</li>
-<li>malus si je dois demander un accès / -1</li>
-<li>malus si le projet n&#39;est pas bien commité / -1</li>
-<li>malus si je dois bricoler pour que ça marche / -1</li>
+</li>
+<li>Repository: <ul>
+<li>lance les requête sur les web-services et/ou bases de données</li>
+<li>map les données brutes en &#34;objets métiers&#34;</li>
 </ul>
-<p>Pas de soutenance mais une capture video de présentation rapide de chacune de vos fonctionnalités en quelques minutes à mettre sur le repo git.</p>
-<p>Vous pouvez utiliser l&#39;outil de capture d&#39;android studio pour ça:</p>
-<p class="image-container"><img alt="Capture Video" src="img/405b765ca3751d90.png"></p>
+</li>
+</ul>
+<p>un exemple de squelette simplifié:</p>
+<pre><code language="language-kotlin" class="language-kotlin">sealed interface UiState {
+    object Loading : UiState
+    data class Success(val items: List&lt;MyData&gt;) : UiState
+    data class Error(val message: String) : UiState
+}
+
+class MyViewModel(private val repository: MyRepository) : ViewModel() {
+    var uiState = MutableStateFlow(UiState.Loading)
+
+    fun loadData() {
+        viewModelScope.launch {
+            val data = repository.getData()
+            uiState.value = if (data.isEmpty()) {
+                UiState.Error(&#34;No data found&#34;)
+            } else {
+                UiState.Success(data)
+            }
+        }
+    }
+}
+
+class MyRepository(private val webService: MyWebservice) {
+    suspend fun getData(): List&lt;MyData&gt; {
+        return webService.fetchData()
+            .map { rawData -&gt; MyData(id = rawData.id, ...) }
+    }
+}
+
+interface MyWebservice {
+    @GET(&#34;data&#34;)
+    suspend fun fetchData(): List&lt;RawData&gt;
+}
+
+@Composable
+fun MyScreen(viewModel: MyViewModel) {
+  val state = viewModel.uiState.collectAsState()
+    when(val currentState = state.value) {
+        is UiState.Loading -&gt; CircularProgressIndicator()
+        is UiState.Error -&gt; Text(currentState.message)
+        is UiState.Data -&gt; MyDataList(currentState.items)
+    }
+}
+</code></pre>
+<p>essayez au maximum de combiner les données dans un seul objet <code>uiState</code> (plus complet que dans cet exemple simple avec juste une liste) à collecter depuis les écrans plutôt que d&#39;avoir plusieurs flows à collecter</p>
+<p><a href="https://developer.android.com/topic/architecture" target="_blank">Documentation Android</a></p>
 
 
       </google-codelab-step>
