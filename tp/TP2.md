@@ -204,7 +204,7 @@ On utilise souvent un autre scope: `viewModelScope` qui est fourni par android d
 
 ## Suppression d'éléments
 
-Ajoutez un bouton de suppression dans chaque élément et faites sorte qu'il fonctionne
+- Ajoutez un `IconButton` de suppression dans chaque élément et faites sorte qu'il fonctionne
 Pour avoir un item avec le texte à gauche et le bouton tout à droite vous pouvez utiliser une `Row` avec `horizontalArrangement = Arrangement.SpaceBetween` ou bien un `Spacer(modifier = Modifier.weight(1f))` entre les 2 éléments.
 
 ## Navigation
@@ -274,6 +274,22 @@ fun App() {
 }
 ```
 
+- Dans `App()`, faites en sorte que ce clic navigue bien:
+
+```kotlin
+// Pour naviguer vers l'écran détail, on l'ajoute à l'historique:
+backStack.add(DetailNavScreen(...))
+```
+
+- Ajoutez un bouton "OK" dans `DetailScreen` qui permet de revenir en arrière:
+
+```kotlin
+// Pour revenir en arrière, on enlève le dernier écran de l'historique:
+backStack.removeLastOrNull()
+```
+
+## Composants
+
 - Extraire un composant `TaskItem` pour la partie qui affiche chaque item et faire en sorte qu'au clic sur un item, on remonte un event onClick qui permettra de naviguer vers l'écran détail:
 
 ```kotlin
@@ -321,16 +337,4 @@ fun Login(modifier: Modifier = Modifier) {
 
 </aside>
 
-- Dans `App()`, faites en sorte que ce clic navigue bien:
-
-```kotlin
-// Pour naviguer vers l'écran détail, on l'ajoute à l'historique:
-backStack.add(DetailNavScreen(...))
-```
-
-- Ajoutez un bouton "OK" dans `DetailScreen` qui permet de revenir en arrière:
-
-```kotlin
-// Pour revenir en arrière, on enlève le dernier écran de l'historique:
-backStack.removeLastOrNull()
-```
+- Créez (ou complétez) une `@Preview` pour: le composant TaskItem, l'écran de détail et l'écran de liste

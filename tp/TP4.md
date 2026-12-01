@@ -8,25 +8,21 @@ C'est le moment de commencer votre projet perso, inspirez vous de ce qu'on a fai
 
 </aside>
 
-- Comme précédemment, commencez par créer encore une nouvelle Activity Compose et faites d'elle la "main" dans le Manifest.
+Créez un nouveau projet Compose: cette fois on va essayer de faire plus proprement même si au tout début ça pourra être un peu brouillon quand vous testerez l'API, quelques conseils:
 
-<aside class="negative">
-
-⚠️ Ne créez pas un nouveau projet, le but est que vous ayez un seul rendu à m'envoyer à la fin !
-
-</aside>
-
-- Refaites également un Scaffold avec un bouton dans une `TopAppBar` contenant un bouton qui retourne à `ComposeActivity`, un composant principal `MyApp()`, etc
+- bien découper vos fichiers
+- garder le code propre et simple, suivez l'archi Screen-VM-Repository
+- utiliser des `@Preview` pour chaque composant (pour les composants "Screen", créez des sous composants "stateless" avec en en paramètre l'état directement et pas le ViewModel)
 
 ## Liste et Internet
 
 - Dans un 1er temps, vous allez de voir afficher une liste d'éléments depuis une API
-- Commencez par tester votre API (avec `curl` par exemple)
+- Commencez par tester votre API (avec `curl` par exemple),
 - Vous pouvez récupérer quasiment toute la logique dans `Api`: Copiez collez le fichier et renommez selon votre Api (ex: FacebookApi)
 - Dans la plupart des cas vous aurez juste à changer la `baseUrl()` et le `TOKEN`
-- Si la méthode d'authentification est différente je pourrai vous aider à adapter
+- Si la méthode d'authentification est différente je pourrai vous aider à adapter (voir section "Login")
 
-## Détails et Édition
+## Navigation
 
 - Créez une navigation avec `NavDisplay`
 - Créez un nouvel écran de détails
@@ -44,9 +40,12 @@ data class DetailNavScreen(val id: String) : NavKey
 
 🧑‍🏫 Dans cet exemple, contrairement à précédemment, on passe un ID au lieu de l'objet entier.
 
-C'est une meilleure pratique, un peu commen en web quand vous cliquez sur un profil le lien est `.../profile/1234`, il ne contient pas toutes les infos à afficher.
+C'est une meilleure pratique, un peu comme en web quand vous cliquez sur un profil le lien est `.../profile/1234`, il ne contient pas toutes les infos à afficher.
 
 Donc ici pour gérer votre écran détail vous allez faire un autre ViewModel, un autre call réseau, etc...
+
+[Documentation Navigation3](https://developer.android.com/guide/navigation/navigation-3)
+[Samples Navigation3](https://github.com/android/nav3-recipes)
 
 </aside>
 
@@ -60,95 +59,69 @@ Si ça ne colle pas du tout à votre projet, ajoutez en au moins quelques unes p
 
 Si votre projet le permet, ajoutez un parcours de login à votre app pour remplacer le TOKEN en dur dans le code si c'est possible (ou autre méthode d'authentification)
 
+[Library: OpenID Connect](https://github.com/kalinjul/kotlin-multiplatform-oidc)
+
+[Library: AppAuth](https://github.com/openid/AppAuth-Android)
+
 ## Architecture
 
 Respectez une architecture minimale:
 
 - Écrans Compose: affichage seulement
-- ViewModels: map les données en états à afficher et remonte les events
-- Repository: requête les webservice et/ou bases de données et map les données
+- ViewModels:
+  - map les données en états à afficher
+  - remonte les events et adapte les états à afficher en fonction
+- Repository:
+  - lance les requête sur les web-services et/ou bases de données
+  - map les données brutes en "objets métiers"
 
-[Doc](https://developer.android.com/topic/architecture)
+un exemple de squelette simplifié:
 
-## Injection de Dépendance
+```kotlin
+sealed interface UiState {
+    object Loading : UiState
+    data class Success(val items: List<MyData>) : UiState
+    data class Error(val message: String) : UiState
+}
 
-Implémentez de l'injection de dépendances avec [Koin](https://insert-koin.io/)
+class MyViewModel(private val repository: MyRepository) : ViewModel() {
+    var uiState = MutableStateFlow(UiState.Loading)
 
-[Doc](https://developer.android.com/training/dependency-injection)
+    fun loadData() {
+        viewModelScope.launch {
+            val data = repository.getData()
+            uiState.value = if (data.isEmpty()) {
+                UiState.Error("No data found")
+            } else {
+                UiState.Success(data)
+            }
+        }
+    }
+}
 
-## Tests
+class MyRepository(private val webService: MyWebservice) {
+    suspend fun getData(): List<MyData> {
+        return webService.fetchData()
+            .map { rawData -> MyData(id = rawData.id, ...) }
+    }
+}
 
-Implémentez des tests unitaires:
+interface MyWebservice {
+    @GET("data")
+    suspend fun fetchData(): List<RawData>
+}
 
-[Doc](https://developer.android.com/training/testing/local-tests)
+@Composable
+fun MyScreen(viewModel: MyViewModel) {
+  val state = viewModel.uiState.collectAsState()
+    when(val currentState = state.value) {
+        is UiState.Loading -> CircularProgressIndicator()
+        is UiState.Error -> Text(currentState.message)
+        is UiState.Data -> MyDataList(currentState.items)
+    }
+}
+```
 
-## Permissions
+essayez au maximum de combiner les données dans un seul objet `uiState` (plus complet que dans cet exemple simple avec juste une liste) à collecter depuis les écrans plutôt que d'avoir plusieurs flows à collecter
 
-Selon votre projet, vous pourriez avoir besoin d'accéder à certaines ressources nécessitant des permissions, notamment des "Runtime Permission"
-
-[Doc](https://developer.android.com/guide/topics/permissions)
-
-## Caméra
-
-[Doc](https://developer.android.com/media/camera/get-started-with-camera)
-
-## Location
-
-[Doc](https://developer.android.com/develop/sensors-and-location/location)
-
-## Sensors
-
-[Doc](https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview)
-
-## Stockage
-
-Selon votre projet (si l'API permet seulement de GET par exemple), aidez vous de la documentation pour choisir une solution de stockage de données locale (`DataStore`, `Room`, etc) adaptée.
-
-[Doc](https://developer.android.com/training/data-storage)
-
-## Background
-
-Selon votre projet, aidez vous de la documentation pour choisir une solution de travail en arrière-plan.
-Par exemple pour envoyer des notifications, des rappels avec une alarme, télécharger des données, etc
-
-[Documentation](https://developer.android.com/develop/background-work/background-tasks)
-
-## Audio/Video
-
-[Documentation](https://developer.android.com/media/audio-and-video)
-
-## A11y
-
-Gérer l'accessibilité (via `TalkBack`)
-
-[Doc](https://developer.android.com/guide/topics/ui/accessibility/apps)
-
-## Graphs
-
-[Lib](https://github.com/patrykandpatrick/vico)
-
-## Autres
-
-Pour toute autre sujets, voyez avec moi !
-
-[Codelabs](https://developer.android.com/get-started/codelabs)
-
-## Rendu et Barême approximatif
-
-- TP1: liste en RecyclerView - ajout, suppression, édition, etc / 3
-- TP2: liste en Jetpack Compose - ajout, suppression, édition, etc / 3
-- TP3: connexion à une API distante, afficher user, ViewModel, etc / 2
-- TP4: projet perso complet / 6
-- Qualité globale du code et architecture / 3
-- UI correcte: un minimum "joli" / 1
-- UX correcte: utilisable, navigation facile / 2
-- bonus si vous allez au bout de chaque TP / ?
-- malus si je dois demander un accès / -1
-- malus si le projet n'est pas bien commité / -1
-- malus si je dois bricoler pour que ça marche / -1
-
-Pas de soutenance mais une capture video de présentation rapide de chacune de vos fonctionnalités en quelques minutes à mettre sur le repo git.
-
-Vous pouvez utiliser l'outil de capture d'android studio pour ça:
-
-![Capture Video](/assets/video_capture.png)
+[Documentation Android](https://developer.android.com/topic/architecture)

@@ -11,6 +11,12 @@ On va maintenant rendre l'app plus proche d'une app réelle en permettant de se 
 
 ## OAuth
 
+<aside class="negative">
+
+Cette étape est à titre d'exemple, selon l'API que vous utilisez, il se peut que vous ayez un autre type d'authentification, plus simple ou plus complexe, je vous aiderai à l'implémenter si besoin.
+
+</aside>
+
 <aside class="positive">
 
 [OAuth](https://en.wikipedia.org/wiki/OAuth) est un protocole d'authentification sécurisé utilisé par de nombreux services.
@@ -61,8 +67,8 @@ val oAuthClient = OpenIdConnectClient {
         tokenEndpoint = "https://todoist.com/oauth/access_token"
     }
 
-    clientId = "a9400191c656400fb31a043e530c5522"
-    clientSecret = "198815c02ac94f029a00338135a45123"
+    clientId = "<CLIENT_ID>"
+    clientSecret = "<CLIENT_SECRET>"
     scope = "task:add,data:read_write,data:delete"
     redirectUri = "https://cyrilfind.kodo/redirect_uri"
 }

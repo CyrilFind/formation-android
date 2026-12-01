@@ -329,9 +329,9 @@ class TaskListViewModel : ViewModel() {
   }
 
   // à compléter plus tard:
-  fun add(task: Task) {}
-  fun edit(task: Task) {}
-  fun remove(task: Task) {}
+  fun create(task: Task) {}
+  fun update(task: Task) {}
+  fun delete(task: Task) {}
 }
 ```
 
@@ -368,6 +368,25 @@ fun ListScreen(
 }
 ```
 
+- Votre @Preview va casser car elle ne peut pas avoir de ViewModel donc adaptez en créant un sous composant avec une valeur de `state` constant:
+
+```kotlin
+@Composable
+fun TaskList(
+  items: List<Task>,
+  modifier: Modifier = Modifier,
+) {}
+
+@Preview
+@Composable
+fun TaskListPreview() {
+  // ...
+}
+```
+
+
+</aside>
+
 ## Compléter TasksWebService
 
 Modifier `TasksWebService` et ajoutez y les routes manquantes:
@@ -386,7 +405,7 @@ suspend fun delete(@... id: String): Response<Unit>
 
 ## Suppression, Ajout, Édition
 
-- Inspirez vous du fonctionnement de `refresh()` pour ajouter toutes les autres actions avec le serveur dans le VM, par ex pour l'édition:
+- Inspirez vous du fonctionnement de `refresh()` pour ajouter toutes les autres actions avec le serveur dans le ViewModel, par ex pour l'édition:
 
 ```kotlin
 fun update(task: Task) {
@@ -406,7 +425,9 @@ fun update(task: Task) {
 }
 ```
 
-- Supprimez la `taskList` locale dans l'écran de la Liste et vérifier que vous avez bien tout remplacé par des appels au VM (et donc au serveur), il ne doit rester plus qu'un seul endroit où vous mettez à jour l'adapter: dans le `.collect { }`
+- Supprimez la `taskList` locale dans l'écran de la Liste et vérifier que vous avez bien tout remplacé par des appels au VM (et donc au serveur)
+
+- Ajoutez la fonctionnalité d'édition à votre nouvel écran de détail
 
 ## States
 
@@ -456,10 +477,6 @@ when (val currentState = state.value) {
 
 - Testez et peaufinez un peu l'affichage
 
-## Compléter
-
-Ajoutez une "checkbox" qui marque votre tâche comme terminée avec toute la logique, le call API, etc
-
 ## Architecture
 
 Toute la logique étant extraite dans le ViewModel, elle peut être partagée avec votre ancien écran listant les tâches puisque qu'il fait la même chose.
@@ -475,10 +492,12 @@ viewModel.refresh() // on demande de rafraîchir les données sans attendre le r
 // Dans onViewCreated()
 lifecycleScope.launch { // on lance une coroutine car `collect` est `suspend`
     viewModel.tasksStateFlow.collect { newList ->
-      // cette lambda est exécutée à chaque fois que la liste est mise à jour dans le VM
-      // -> ici, on met à jour la liste dans l'adapter
+      // cette lambda est exécutée à chaque fois que la liste est mise à jour dans le ViewModel
+      // -> ici mettez à jour la liste dans l'adapter (ce doit être le seul endroit)
     }
 }
 ```
 
-Vous pouvez également ajouter la fonctionnalité "checkbox"
+## Compléter
+
+Ajoutez une "checkbox" qui marque votre tâche comme terminée sans la supprimer avec toute la logique, le call API, etc
