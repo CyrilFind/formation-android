@@ -4,7 +4,7 @@
 
 <aside class="negative">
 
-⚠️ Ne créez pas un nouveau projet, le but est que vous ayez un seul rendu à m'envoyer à la fin !
+⚠️ Ne créez pas un nouveau projet, le but est que vous ayez un seul rendu  à m'envoyer à la fin ! (+ votre projet perso, commencez à y penser !)
 
 </aside>
 
