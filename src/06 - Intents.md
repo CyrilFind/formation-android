@@ -185,4 +185,4 @@ Plus compliqué: Il faut crér un module à part avec son propre `ViewController
 
 Les capabilities sont dans un fichierde configuration (plist):
 
-![height:250px](../assets/ios_share_extensions.png)
+![drop-shadow height:250px](../assets/ios_share_extensions.png)

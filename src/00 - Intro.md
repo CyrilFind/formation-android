@@ -34,7 +34,7 @@ Cyril Findeling 👋
 
 Hide the internal state
 
-![invert bg right:45% 100%](../assets/encapsulation.png)
+![ bg right:45% 100%](../assets/encapsulation.png)
 
 ```kotlin
 class Cat {
@@ -52,7 +52,7 @@ class Cat {
 
 Expose high level handles
 
-![invert bg right:45% 100%](../assets/abstraction.png)
+![bg right:45% 100%](../assets/abstraction.png)
 
 ```kotlin
 class CoffeeMachine {
@@ -75,7 +75,7 @@ class CoffeeMachine {
 
 Extend an other Class
 
-![invert bg right:55% 100%](../assets/inheritance.png)
+![bg right:55% 100%](../assets/inheritance.png)
 
 ```kotlin
 class Animal {
@@ -146,7 +146,7 @@ class FacebookFriendsDataSource : FriendsDataSource {
 
 Use the same code for different types
 
-![invert bg right:35% 100%](../assets/polymorphism.png)
+![bg right:35% 100%](../assets/polymorphism.png)
 
 ```kotlin
 fun calculateTotalSurface(figures: List<Figure>) : Int {

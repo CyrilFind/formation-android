@@ -22,9 +22,9 @@ Remarque: si vous n'avez pas bien paramétré votre IDE, relisez le début du TP
 
 ## Créer un projet
 
-Vous allez créer un unique projet que vous mettrez à jour au fur à mesure des TPs:
+Vous allez créer un unique projet que vous mettrez à jour au fur à mesure des TPs, il sera un peu bizarroïde mais c'est pour vous faire utiliser rapidement un maximum de concepts différents:
 
-- Créer un nouveau projet avec une `Empty VIEWS Activity` (⚠️ pas `Empty Activity` SVP ⚠️)
+- Créer un nouveau projet avec une `Empty **VIEWS** Activity` (⚠️ pas `Empty Activity` SVP ⚠️)
 - Donnez lui un nom personnalisé comme `TodoNicolasAlexandre` (⚠️ pas `TP1` SVP ⚠️)
 - Choisissez un package name unique de ce genre: `com.something.todo` (ce sera la racine de tous vos packages et sert d'identifiant unique d'application)
 - Minimum API Level: laissez la valeur proposée par défaut
@@ -32,9 +32,9 @@ Vous allez créer un unique projet que vous mettrez à jour au fur à mesure des
 
 <aside class="negative">
 
-⚠️ Le projet va évoluer au cours des TP donc faites des commits régulièrement: à chaque étape et au minimum à la fin de chaque TP
+⚠️ Le projet va évoluer au cours des TP donc faites des commits régulièrement: un à **chaque étape** et **à la fin** de chaque TP
 
-Comme dans un vrai projet professionnel, vous allez parfois supprimer et remplacer des parties de code: ne commentez pas votre code dans tous les sens car les commits garderons l'historique et je noterai la "propreté" du code à la fin !
+Comme dans un vrai projet professionnel, vous allez parfois supprimer et remplacer des parties de code: ne commentez pas votre code dans tous les sens car ça deviendrait confus alors que les commits garderons l'historique, et je noterai la "propreté" du code à la fin !
 
 </aside>
 
@@ -70,7 +70,13 @@ Parcourez les différents fichiers de config, notamment les plus importants:
 - `app/build.gradle.kts`: contient la configuration de module principal (`app`), notamment les versions compatibles, son propre numéro de version, etc et surtout les différentes dépendances.
 - `./build.gradle.kts`: contient moins de choses, en général des plugins, mais concerne tout le projet
 - `libs.versions.toml`: un catalogue de dépendances, de plugins et de versions, qui est utilisé par les fichiers précédents. Vérifiez que vous utilisez les dernières versions disponible, surtout pour `kotlin`.
-- `app/src/main/AndroidManifest.xml`: contient les info de packaging de l'app comme les activités existantes, le nom de l'app, l'icône, etc.
+- `app/src/main/AndroidManifest.xml`: contient les info de "packaging" de l'app:
+  - liste de toutes les `Activity`
+  - nom de l'app dans le launcher
+  - icône dans le launcher
+  - permissions demandées à l'utilisateur
+  - classe de l'application si on a besoin d'une custom pour faire des initialisations globales par exemple (très souvent utile dans les projets plus complexes)
+  - ...
 
 <aside class="negative">
 
@@ -78,7 +84,7 @@ Les packages surlignés en vert contiennent le code de test uniquement: ne vous 
 
 </aside>
 
-Créez un nouveau package `list` à l'intérieur votre package source de base (pas à côté !) :
+**Créez** un nouveau package `list` à l'intérieur votre package source de base (pas à côté !) :
 
 `clic droit sur 'com.nicoalex.todo' > new > package > tapez 'list'`
 
@@ -93,6 +99,12 @@ Vous y mettrez tous les fichiers source (Kotlin) concernant la liste de tâches
 <aside class="positive">
 
 vous pouvez aussi utiliser Android Studio pour créer les 2 fichiers à la fois: `Clic droit sur le package > New > Fragment > Fragment (Blank)`, mais la classe sera remplie de plein de code inutile -> supprimez-le
+
+</aside>
+
+<aside class="negative">
+
+⚠️ Si jamais vous vous êtes trompé et avez créé un projet **Compose**, l'IDE va probablement importer la mauvaise classe `Fragment` et vous aurez des warning "deprecated" partout: le plus simple est de recréer le projet à ce stade
 
 </aside>
 
@@ -119,7 +131,7 @@ val rootView = inflater.inflate(R.layout.fragment_task_list, container, false)
 
 <aside class="negative">
 
-⚠️ Si vous exécutez du code **avant** cette ligne `inflate`, il va crasher ou ne rien faire car votre vue n'existera pas encore
+⚠️ Si vous exécutez du code nécessitant des références à des vues **avant** cette ligne `inflate`, il va crasher ou ne rien faire car vos vues n'existeront pas encore
 
 </aside>
 
@@ -149,7 +161,7 @@ Dans `activity_main.xml`, remplacez la balise `TextView` par celle ci et adaptez
 
 ```xml
  <androidx.fragment.app.FragmentContainerView
-    android:name="com.nicoalex.todo.list.TaskListFragment"
+    android:name=".list.TaskListFragment"
     android:id="@+id/fragment_container"
     android:layout_width="match_parent"
     android:layout_height="match_parent" />
@@ -157,7 +169,7 @@ Dans `activity_main.xml`, remplacez la balise `TextView` par celle ci et adaptez
 
 ## TaskListAdapter: Création
 
-- Dans un nouveau fichier `TaskListAdapter.kt`, créez 2 nouvelles classes: `TaskListAdapter` et `TaskViewHolder`:
+- Créez un nouveau fichier `TaskListAdapter.kt` avec 2 nouvelles classes: `TaskListAdapter` et `TaskViewHolder`:
 
 <aside class="negative">
 
@@ -181,7 +193,7 @@ class TaskListAdapter : RecyclerView.Adapter<TaskListAdapter.TaskViewHolder>() {
 
 <aside class="positive">
 
-🧑‍🏫 Une [RecyclerView](../../slides/04%20-%20RecyclerView.html) est un composant Android qui permet d'afficher une liste de données de manière performante et fonctionne avec un **Adapter** qui lui "explique" comment "recycler" en **implémentant** plusieurs méthodes
+🧑‍🏫 Une [RecyclerView](../../slides/04%20-%20RecyclerView.html) est une vue Android qui permet d'afficher une liste de données de manière performante et fonctionne avec un **Adapter** qui lui "explique" comment "recycler" ses éléments enfants: pour cela il faut **implémenter** plusieurs méthodes
 
 </aside>
 
@@ -381,7 +393,32 @@ private val taskList = List(100) { index ->
 
 Utiliser le `ViewBinding` ([documentation](https://developer.android.com/topic/libraries/view-binding) / [slides](../../slides/03%20-%20Views.html#10)) dans `TaskListFragment`:
 
-- changez le `inflate` pour récupérer une instance de type `XxxBinding`
+- ajoutez la configuration nécessaire dans `app/build.gradle.kts`:
+
+```kotlin
+android {
+    buildFeatures {
+        viewBinding = true
+    }
+}
+```
+
+<aside class="positive">
+
+À la compilation, des classes seront maintenant générées automatiquement pour chaque layout XML, avec le nom du layout en PascalCase + `Binding` à la fin: par ex `fragment_task_list.xml` donnera `FragmentTaskListBinding`
+
+</aside>
+
+- Faites un `Sync Now` pour que l'IDE prenne en compte la nouvelle configuration
+- Créez une `late init var binding: ...Binding` en propriété de votre fragment
+
+<aside class="negative">
+
+⚠️ On utilise `lateinit` ici car on ne peut pas initialiser la variable à sa déclaration: elle sera initialisée dans `onCreateView` mais doit être accessible dans d'autres méthodes de la classesi vous essayez d'accéder à cette variable avant qu'elle ne soit initialisée, ça va crasher !
+
+</aside>
+
+- Remplacez le `inflate` pour initialiser `binding` et adaptez le code
 - remplacez les `findViewByIds` par des calls direct du genre `binding.myViewId`
 
 Puis faites pareil pour les `ViewHolder`: c'est un peu plus complexe, il faudra changer le constructeur pour qu'il prenne un `val binding: ItemTaskBinding` afin d'y avoir accès dans le corps de la classe et passer `binding.root` au constructeur parent.

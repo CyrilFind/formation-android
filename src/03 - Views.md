@@ -10,7 +10,7 @@ marp: true
 
 ## Activity
 
-![bg left:25% 85%](../assets/bottomnav.png)
+![drop-shadow bg left:25% 85%](../assets/bottomnav.png)
 
 - Contrôle une "page" qui prends généralement tout l’écran
 - Son rôle est de créer, afficher, manipuler les `View` pour permettre à l'utilisateur d'interagir
@@ -128,10 +128,10 @@ Problèmes:
 
 Dans `app/build.gradle`:
 
-```gradle
+```kotlin
 android {
     buildFeatures {
-        viewBinding true
+        viewBinding = true
     }
 }
 ```

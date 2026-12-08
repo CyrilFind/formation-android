@@ -37,7 +37,7 @@ marp: true
 
 ## Éléments d'une app Android
 
-![bg right:40% 80%](../assets/android_elements.png)
+![drop-shadow bg right:40% 80%](../assets/android_elements.png)
 
 - Scripts Gradle: build logic
   - minSdk, compileSdk, targetSdk

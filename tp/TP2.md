@@ -4,13 +4,19 @@
 
 <aside class="negative">
 
-⚠️ Ne créez pas un nouveau projet, le but est que vous ayez un seul rendu  à m'envoyer à la fin ! (+ votre projet perso, commencez à y penser !)
+⚠️ Ne créez pas un nouveau projet, le but est que vous ayez un seul rendu à m'envoyer à la fin ! (+ votre projet perso, commencez à y penser !)
+
+</aside>
+
+<aside class="positive">
+
+N'hésitez pas à commencer ce TP même si vous n'avez pas fini le TP1 (idéalement vous avez quand même la liste avec ajout, édition et suppression, sinon grand minimum la liste scrollable)
 
 </aside>
 
 - Créez une nouvelle activity "Empty Activity" (en compose cette fois) appelez la `ComposeActivity`
 - L'IDE devrait automatiquement compléter `app/build.gradle.kts` pour configurer Compose (buildFeatures, dependencies, etc) et l'ajouter au `AndroidManifest.xml`
-- Adaptez votre `AndroidManifest` pour en faire notre activity principale à la place de l'ancienne, et relancez l'app pour vérifier: il faut déplacer `<intent-filter>...</intent-filter>` de l'ancienne activity à la nouvelle
+- Adaptez votre `AndroidManifest` pour en faire notre activity principale à la place de l'ancienne, et relancez l'app pour vérifier: il faut déplacer `<intent-filter>...</intent-filter>` (qui contient `android.intent.action.MAIN` et `android.intent.category.LAUNCHER` ce qui permet d'être visible dans le launcher de l'OS) de l'ancienne activity à la nouvelle
 - Renommez `Greeting` en `ListScreen` et `GreetingPreview` en `ListPreview` et supprimez l'argument `name`
 
 Vous devriez avoir quelque chose comme ça:
@@ -137,6 +143,28 @@ Scaffold(
     }
 }
 ```
+
+<aside class="negative">
+
+⚠️ l'IDE ne va pas trouver `Icons.Default.Add` tant que vous n'avez pas ajouté la dépendance suivante dans votre `app/build.gradle.kts`:
+
+```kotlin
+implementation("androidx.compose.material:material-icons-extended:1.0.0")
+```
+
+</aside>
+
+- J'ai mis la version 1.0.0 mais l'IDE va vous proposer de mettre la dernière automatiquement, faites le.
+
+- Ensuite il va vous proposer d'appliquer la nouvelle syntaxe qui va remplir le fichier TOML automatiquement, acceptez.
+
+<aside class="positive">
+
+Le fichier `libs.versions.toml` est un fichier de configuration qui permet de centraliser proprement les versions des dépendances utilisées dans votre projet, pour éviter d'avoir à les répéter dans chaque module (dans notre cas on a un seul module mais c'est une bonne pratique).
+
+</aside>
+
+- Faites un "Sync Now" pour que ça prenne effet, votre import d'Icon devrait maintenant fonctionner.
 
 <aside class="positive">
 

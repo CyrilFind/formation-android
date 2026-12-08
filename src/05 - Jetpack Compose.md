@@ -62,7 +62,7 @@ Spacer(modifier = Modifier.weight(1f, fill = true))
 
 ## Containers
 
-![containers h:200px](../assets/compose_containers.svg)
+![drop-shadow containers h:200px](../assets/compose_containers.svg)
 
 ```kotlin
 Column { /* ColumnScope */
@@ -112,7 +112,7 @@ LazyHorizontalGrid(...) { items(elements) { ... } }
 
 ## Slots API
 
-![slots w:350px](../assets/compose_slots.png)
+![drop-shadow slots w:350px](../assets/compose_slots.png)
 
 ```kotlin
 @Composable
@@ -146,11 +146,11 @@ Sorte de lifecycle mais différent:
 2. Recomposition ex: un `State<T>` a changé
 3. Décomposition
 
-![bg right:40% 90%](../assets/compose_lifecycle.png)
+![drop-shadow bg right:40% 90%](../assets/compose_lifecycle.png)
 
 ## Étapes
 
-![steps](../assets/compose_steps_1.svg)
+![drop-shadow steps](../assets/compose_steps_1.svg)
 
 - Parcours de l'arbre: en fonction du state et de l'imbrication des composants
 - Placement des éléments: en fonction de l'arbre et de certains modifiers
@@ -158,11 +158,11 @@ Sorte de lifecycle mais différent:
 
 ## Étapes: exemple
 
-![steps](../assets/compose_steps_2.png)
+![drop-shadow steps](../assets/compose_steps_2.png)
 
 ## State
 
-![state bg right:20% 90%](../assets/compose_state.png)
+![state bg right:25% 90%](../assets/compose_state.png)
 
 ```kotlin
 var name: String = "name" // always reset
@@ -204,7 +204,11 @@ rememberCoroutineScope()
 
 ## Modifiers
 
-L'ordre compte !
+Pour changer notamment l'apparence (~CSS) mais aussi le comportement (ex: click, scroll, ...)
+
+Quasiment tous les composants Compose acceptent un paramètre `modifier: Modifier = Modifier` qui permet de passer un `Modifier` à appliquer sur le composant.
+
+`Modifier` est un objet immuable, chaque fonction de `Modifier` retourne un nouveau `Modifier` qui s'additionne au précédent (pattern "builder" sans `.build()`):
 
 ```kotlin
 Text(
@@ -217,9 +221,11 @@ Text(
 )
 ```
 
+⚠️ L'ordre compte !
+
 ## Exemple ❌
 
-![bg right:40% 90%](../assets/layout-padding-not-clickable.gif)
+![bg drop-shadow right:40% 90%](../assets/layout-padding-not-clickable.gif)
 
 ```kotlin
 Text(
@@ -231,7 +237,7 @@ Text(
 
 ## Exemple ✅
 
-![bg right:40% 90%](../assets/layout-padding-clickable.gif)
+![bg drop-shadow right:40% 90%](../assets/layout-padding-clickable.gif)
 
 ```kotlin
 Text(

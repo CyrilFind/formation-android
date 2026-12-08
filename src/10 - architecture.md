@@ -29,15 +29,15 @@ Model View Intent
 
 ## Layers
 
-![bg right:60% 95%](../assets/layers.png)
+![drop-shadow bg right:60% 95%](../assets/layers.png)
 
 ## Dependency Rule
 
-![bg right:60% 95%](../assets/dependency.png)
+![drop-shadow bg right:60% 95%](../assets/dependency.png)
 
 ## Clean Architecture
 
-![bg right:70% 95%](../assets/clean_arch.png)
+![drop-shadow bg right:70% 95%](../assets/clean_arch.png)
 
 ## Google Architecture
 
@@ -65,7 +65,7 @@ Analogie: Cuisine
 
 ## Compose
 
-![state bg right:30% 90%](../assets/compose_state.png)
+![state bg right:40% 90%](../assets/compose_state.png)
 
 - Similaire: MVVM / MVI
 - Inspirations de React ?
