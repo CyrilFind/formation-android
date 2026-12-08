@@ -59,7 +59,7 @@ Spacer(modifier = Modifier.weight(<span class="hljs-number">1f</span>, fill = <s
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-heading-divider="2" lang="C" style="--heading-divider:2;">
 <h2 id="containers">Containers</h2>
-<p><img src="../assets/compose_containers.svg" alt="containers" style="height:200px;" /></p>
+<p><img src="../assets/compose_containers.svg" alt="containers" style="height:200px;filter:drop-shadow(0 5px 10px rgba(0,0,0,.4));" /></p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-kotlin">Column { <span class="hljs-comment">/* ColumnScope */</span>
   Text(modifier = Modifier.align(Alignment.CenterHorizontally), text = <span class="hljs-string">&quot;hello&quot;</span>)
   Text(<span class="hljs-string">&quot;world&quot;</span>)
@@ -105,7 +105,7 @@ LazyHorizontalGrid(...) { items(elements) { ... } }
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-heading-divider="2" lang="C" style="--heading-divider:2;">
 <h2 id="slots-api">Slots API</h2>
-<p><img src="../assets/compose_slots.png" alt="slots" style="width:350px;" /></p>
+<p><img src="../assets/compose_slots.png" alt="slots" style="width:350px;filter:drop-shadow(0 5px 10px rgba(0,0,0,.4));" /></p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-kotlin"><span class="hljs-meta">@Composable</span>
 <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">TopAppBar</span><span class="hljs-params">(
   title: @<span class="hljs-type">Composable</span> () -&gt; <span class="hljs-type">Unit</span>,
@@ -121,7 +121,7 @@ TopAppBar(
 )
 </code></pre>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section data-heading-divider="2" lang="C" style="--heading-divider:2;--marpit-advanced-background-split:40%;" data-marpit-advanced-background="background" data-marpit-advanced-background-split="right"><div data-marpit-advanced-background-container="true" data-marpit-advanced-background-direction="horizontal"><figure style="background-image:url(&quot;../assets/compose_lifecycle.png&quot;);background-size:90%;"></figure></div></section></foreignObject><foreignObject width="60%" height="720"><section id="9" data-heading-divider="2" lang="C" style="--heading-divider:2;--marpit-advanced-background-split:40%;" data-marpit-advanced-background="content" data-marpit-advanced-background-split="right">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section data-heading-divider="2" lang="C" style="--heading-divider:2;--marpit-advanced-background-split:40%;" data-marpit-advanced-background="background" data-marpit-advanced-background-split="right"><div data-marpit-advanced-background-container="true" data-marpit-advanced-background-direction="horizontal"><figure style="background-image:url(&quot;../assets/compose_lifecycle.png&quot;);background-size:90%;filter:drop-shadow(0 5px 10px rgba(0,0,0,.4));"></figure></div></section></foreignObject><foreignObject width="60%" height="720"><section id="9" data-heading-divider="2" lang="C" style="--heading-divider:2;--marpit-advanced-background-split:40%;" data-marpit-advanced-background="content" data-marpit-advanced-background-split="right">
 <h2 id="lifecycle">Lifecycle</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-kotlin"><span class="hljs-keyword">var</span> name <span class="hljs-keyword">by</span> remember { mutableStateOf(<span class="hljs-string">&quot;&quot;</span>) }
 TextField(
@@ -138,7 +138,7 @@ TextField(
 </section>
 </foreignObject><foreignObject width="1280" height="720" data-marpit-advanced-background="pseudo"><section data-heading-divider="2" lang="C" style="" data-marpit-advanced-background="pseudo" data-marpit-advanced-background-split="right"></section></foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-heading-divider="2" lang="C" style="--heading-divider:2;">
 <h2 id="%C3%A9tapes">Étapes</h2>
-<p><img src="../assets/compose_steps_1.svg" alt="steps" /></p>
+<p><img src="../assets/compose_steps_1.svg" alt="steps" style="filter:drop-shadow(0 5px 10px rgba(0,0,0,.4));" /></p>
 <ul>
 <li>Parcours de l'arbre: en fonction du state et de l'imbrication des composants</li>
 <li>Placement des éléments: en fonction de l'arbre et de certains modifiers</li>
@@ -147,9 +147,9 @@ TextField(
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="11" data-heading-divider="2" lang="C" style="--heading-divider:2;">
 <h2 id="%C3%A9tapes-exemple">Étapes: exemple</h2>
-<p><img src="../assets/compose_steps_2.png" alt="steps" /></p>
+<p><img src="../assets/compose_steps_2.png" alt="steps" style="filter:drop-shadow(0 5px 10px rgba(0,0,0,.4));" /></p>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section data-heading-divider="2" lang="C" style="--heading-divider:2;--marpit-advanced-background-split:20%;" data-marpit-advanced-background="background" data-marpit-advanced-background-split="right"><div data-marpit-advanced-background-container="true" data-marpit-advanced-background-direction="horizontal"><figure style="background-image:url(&quot;../assets/compose_state.png&quot;);background-size:90%;"><figcaption>state</figcaption></figure></div></section></foreignObject><foreignObject width="80%" height="720"><section id="12" data-heading-divider="2" lang="C" style="--heading-divider:2;--marpit-advanced-background-split:20%;" data-marpit-advanced-background="content" data-marpit-advanced-background-split="right">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section data-heading-divider="2" lang="C" style="--heading-divider:2;--marpit-advanced-background-split:25%;" data-marpit-advanced-background="background" data-marpit-advanced-background-split="right"><div data-marpit-advanced-background-container="true" data-marpit-advanced-background-direction="horizontal"><figure style="background-image:url(&quot;../assets/compose_state.png&quot;);background-size:90%;"><figcaption>state</figcaption></figure></div></section></foreignObject><foreignObject width="75%" height="720"><section id="12" data-heading-divider="2" lang="C" style="--heading-divider:2;--marpit-advanced-background-split:25%;" data-marpit-advanced-background="content" data-marpit-advanced-background-split="right">
 <h2 id="state">State</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-kotlin"><span class="hljs-keyword">var</span> name: String = <span class="hljs-string">&quot;name&quot;</span> <span class="hljs-comment">// always reset</span>
 <span class="hljs-keyword">val</span> name: State&lt;String&gt; = mutableStateOf(<span class="hljs-string">&quot;name&quot;</span>) <span class="hljs-comment">// observable</span>
@@ -189,7 +189,9 @@ rememberCoroutineScope()
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="14" data-heading-divider="2" lang="C" style="--heading-divider:2;">
 <h2 id="modifiers">Modifiers</h2>
-<p>L'ordre compte !</p>
+<p>Pour changer notamment l'apparence (~CSS) mais aussi le comportement (ex: click, scroll, ...)</p>
+<p>Quasiment tous les composants Compose acceptent un paramètre <code>modifier: Modifier = Modifier</code> qui permet de passer un <code>Modifier</code> à appliquer sur le composant.</p>
+<p><code>Modifier</code> est un objet immuable, chaque fonction de <code>Modifier</code> retourne un nouveau <code>Modifier</code> qui s'additionne au précédent (pattern &quot;builder&quot; sans <code>.build()</code>):</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-kotlin">Text(
   text = <span class="hljs-string">&quot;example&quot;</span>,
   modifier = Modifier.fillMaxSize(<span class="hljs-number">0.5f</span>) <span class="hljs-comment">// 50% of parent</span>
@@ -199,8 +201,9 @@ rememberCoroutineScope()
     .clickable { <span class="hljs-comment">/* imperative code */</span> } <span class="hljs-comment">// click zone is inside 2nd padding</span>
 )
 </code></pre>
+<p><img class="emoji" draggable="false" alt="⚠️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/26a0.svg" data-marp-twemoji=""/> L'ordre compte !</p>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section data-heading-divider="2" lang="C" style="--heading-divider:2;--marpit-advanced-background-split:40%;" data-marpit-advanced-background="background" data-marpit-advanced-background-split="right"><div data-marpit-advanced-background-container="true" data-marpit-advanced-background-direction="horizontal"><figure style="background-image:url(&quot;../assets/layout-padding-not-clickable.gif&quot;);background-size:90%;"></figure></div></section></foreignObject><foreignObject width="60%" height="720"><section id="15" data-heading-divider="2" lang="C" style="--heading-divider:2;--marpit-advanced-background-split:40%;" data-marpit-advanced-background="content" data-marpit-advanced-background-split="right">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section data-heading-divider="2" lang="C" style="--heading-divider:2;--marpit-advanced-background-split:40%;" data-marpit-advanced-background="background" data-marpit-advanced-background-split="right"><div data-marpit-advanced-background-container="true" data-marpit-advanced-background-direction="horizontal"><figure style="background-image:url(&quot;../assets/layout-padding-not-clickable.gif&quot;);background-size:90%;filter:drop-shadow(0 5px 10px rgba(0,0,0,.4));"></figure></div></section></foreignObject><foreignObject width="60%" height="720"><section id="15" data-heading-divider="2" lang="C" style="--heading-divider:2;--marpit-advanced-background-split:40%;" data-marpit-advanced-background="content" data-marpit-advanced-background-split="right">
 <h2 id="exemple-%E2%9D%8C">Exemple <img class="emoji" draggable="false" alt="❌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/274c.svg" data-marp-twemoji=""/></h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-kotlin">Text(
   text = <span class="hljs-string">&quot;example&quot;</span>,
@@ -209,7 +212,7 @@ rememberCoroutineScope()
 )
 </code></pre>
 </section>
-</foreignObject><foreignObject width="1280" height="720" data-marpit-advanced-background="pseudo"><section data-heading-divider="2" lang="C" style="" data-marpit-advanced-background="pseudo" data-marpit-advanced-background-split="right"></section></foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section data-heading-divider="2" lang="C" style="--heading-divider:2;--marpit-advanced-background-split:40%;" data-marpit-advanced-background="background" data-marpit-advanced-background-split="right"><div data-marpit-advanced-background-container="true" data-marpit-advanced-background-direction="horizontal"><figure style="background-image:url(&quot;../assets/layout-padding-clickable.gif&quot;);background-size:90%;"></figure></div></section></foreignObject><foreignObject width="60%" height="720"><section id="16" data-heading-divider="2" lang="C" style="--heading-divider:2;--marpit-advanced-background-split:40%;" data-marpit-advanced-background="content" data-marpit-advanced-background-split="right">
+</foreignObject><foreignObject width="1280" height="720" data-marpit-advanced-background="pseudo"><section data-heading-divider="2" lang="C" style="" data-marpit-advanced-background="pseudo" data-marpit-advanced-background-split="right"></section></foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section data-heading-divider="2" lang="C" style="--heading-divider:2;--marpit-advanced-background-split:40%;" data-marpit-advanced-background="background" data-marpit-advanced-background-split="right"><div data-marpit-advanced-background-container="true" data-marpit-advanced-background-direction="horizontal"><figure style="background-image:url(&quot;../assets/layout-padding-clickable.gif&quot;);background-size:90%;filter:drop-shadow(0 5px 10px rgba(0,0,0,.4));"></figure></div></section></foreignObject><foreignObject width="60%" height="720"><section id="16" data-heading-divider="2" lang="C" style="--heading-divider:2;--marpit-advanced-background-split:40%;" data-marpit-advanced-background="content" data-marpit-advanced-background-split="right">
 <h2 id="exemple-%E2%9C%85">Exemple <img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/2705.svg" data-marp-twemoji=""/></h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-kotlin">Text(
   text = <span class="hljs-string">&quot;example&quot;</span>,
