@@ -29,12 +29,14 @@
                   feedback-link="">
     
       <google-codelab-step label="Compose Activity" duration="0">
-        <aside class="warning"><p>⚠️ Ne créez pas un nouveau projet, le but est que vous ayez un seul rendu  à m&#39;envoyer à la fin ! (+ votre projet perso, commencez à y penser !)</p>
+        <aside class="warning"><p>⚠️ Ne créez pas un nouveau projet, le but est que vous ayez un seul rendu à m&#39;envoyer à la fin ! (+ votre projet perso, commencez à y penser !)</p>
+</aside>
+<aside class="special"><p>N&#39;hésitez pas à commencer ce TP même si vous n&#39;avez pas fini le TP1 (idéalement vous avez quand même la liste avec ajout, édition et suppression, sinon grand minimum la liste scrollable)</p>
 </aside>
 <ul>
 <li>Créez une nouvelle activity &#34;Empty Activity&#34; (en compose cette fois) appelez la <code>ComposeActivity</code></li>
 <li>L&#39;IDE devrait automatiquement compléter <code>app/build.gradle.kts</code> pour configurer Compose (buildFeatures, dependencies, etc) et l&#39;ajouter au <code>AndroidManifest.xml</code></li>
-<li>Adaptez votre <code>AndroidManifest</code> pour en faire notre activity principale à la place de l&#39;ancienne, et relancez l&#39;app pour vérifier: il faut déplacer <code><intent-filter>...</intent-filter></code> de l&#39;ancienne activity à la nouvelle</li>
+<li>Adaptez votre <code>AndroidManifest</code> pour en faire notre activity principale à la place de l&#39;ancienne, et relancez l&#39;app pour vérifier: il faut déplacer <code><intent-filter>...</intent-filter></code> (qui contient <code>android.intent.action.MAIN</code> et <code>android.intent.category.LAUNCHER</code> ce qui permet d&#39;être visible dans le launcher de l&#39;OS) de l&#39;ancienne activity à la nouvelle</li>
 <li>Renommez <code>Greeting</code> en <code>ListScreen</code> et <code>GreetingPreview</code> en <code>ListPreview</code> et supprimez l&#39;argument <code>name</code></li>
 </ul>
 <p>Vous devriez avoir quelque chose comme ça:</p>
@@ -143,6 +145,19 @@ val green = Color.GREEN // Views
     }
 }
 </code></pre>
+<aside class="warning"><p>⚠️ l&#39;IDE ne va pas trouver <code>Icons.Default.Add</code> tant que vous n&#39;avez pas ajouté la dépendance suivante dans votre <code>app/build.gradle.kts</code>:</p>
+<pre><code language="language-kotlin" class="language-kotlin">implementation(&#34;androidx.compose.material:material-icons-extended:1.0.0&#34;)
+</code></pre>
+</aside>
+<ul>
+<li>J&#39;ai mis la version 1.0.0 mais l&#39;IDE va vous proposer de mettre la dernière automatiquement, faites le.</li>
+<li>Ensuite il va vous proposer d&#39;appliquer la nouvelle syntaxe qui va remplir le fichier TOML automatiquement, acceptez.</li>
+</ul>
+<aside class="special"><p>Le fichier <code>libs.versions.toml</code> est un fichier de configuration qui permet de centraliser proprement les versions des dépendances utilisées dans votre projet, pour éviter d&#39;avoir à les répéter dans chaque module (dans notre cas on a un seul module mais c&#39;est une bonne pratique).</p>
+</aside>
+<ul>
+<li>Faites un &#34;Sync Now&#34; pour que ça prenne effet, votre import d&#39;Icon devrait maintenant fonctionner.</li>
+</ul>
 <aside class="special"><p>🧑‍🏫 Ici on utilise ce qu&#39;on appelle des <strong>Slots</strong>: des fonctions Compose qu&#39;on passe en argument d&#39;autres fonctions compose via des <strong>lambda</strong></p>
 <p>Par exemple <code>Scaffold</code> permet de placer un composant en haut (topBar), un en bas (bottomBar), un bouton flottant (floatingActionButton), etc...</p>
 <p>Et juste après on va utiliser <code>actions</code> pour ajouter un bouton dans la <code>TopAppBar</code> (qui est défini avec un <code>RowScope</code>, donc on peut y ajouter plusieurs éléments à la suite ils seront placés horizontalement).</p>

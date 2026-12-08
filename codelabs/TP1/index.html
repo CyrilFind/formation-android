@@ -41,16 +41,16 @@
       </google-codelab-step>
     
       <google-codelab-step label="Créer un projet" duration="0">
-        <p>Vous allez créer un unique projet que vous mettrez à jour au fur à mesure des TPs:</p>
+        <p>Vous allez créer un unique projet que vous mettrez à jour au fur à mesure des TPs, il sera un peu bizarroïde mais c&#39;est pour vous faire utiliser rapidement un maximum de concepts différents:</p>
 <ul>
-<li>Créer un nouveau projet avec une <code>Empty VIEWS Activity</code> (⚠️ pas <code>Empty Activity</code> SVP ⚠️)</li>
+<li>Créer un nouveau projet avec une <code>Empty **VIEWS** Activity</code> (⚠️ pas <code>Empty Activity</code> SVP ⚠️)</li>
 <li>Donnez lui un nom personnalisé comme <code>TodoNicolasAlexandre</code> (⚠️ pas <code>TP1</code> SVP ⚠️)</li>
 <li>Choisissez un package name unique de ce genre: <code>com.something.todo</code> (ce sera la racine de tous vos packages et sert d&#39;identifiant unique d&#39;application)</li>
 <li>Minimum API Level: laissez la valeur proposée par défaut</li>
 <li>Initialisez un projet git et faites un commit initial</li>
 </ul>
-<aside class="warning"><p>⚠️ Le projet va évoluer au cours des TP donc faites des commits régulièrement: à chaque étape et au minimum à la fin de chaque TP</p>
-<p>Comme dans un vrai projet professionnel, vous allez parfois supprimer et remplacer des parties de code: ne commentez pas votre code dans tous les sens car les commits garderons l&#39;historique et je noterai la &#34;propreté&#34; du code à la fin !</p>
+<aside class="warning"><p>⚠️ Le projet va évoluer au cours des TP donc faites des commits régulièrement: un à <strong>chaque étape</strong> et <strong>à la fin</strong> de chaque TP</p>
+<p>Comme dans un vrai projet professionnel, vous allez parfois supprimer et remplacer des parties de code: ne commentez pas votre code dans tous les sens car ça deviendrait confus alors que les commits garderons l&#39;historique, et je noterai la &#34;propreté&#34; du code à la fin !</p>
 </aside>
 
 
@@ -79,11 +79,19 @@
 <li><code>app/build.gradle.kts</code>: contient la configuration de module principal (<code>app</code>), notamment les versions compatibles, son propre numéro de version, etc et surtout les différentes dépendances.</li>
 <li><code>./build.gradle.kts</code>: contient moins de choses, en général des plugins, mais concerne tout le projet</li>
 <li><code>libs.versions.toml</code>: un catalogue de dépendances, de plugins et de versions, qui est utilisé par les fichiers précédents. Vérifiez que vous utilisez les dernières versions disponible, surtout pour <code>kotlin</code>.</li>
-<li><code>app/src/main/AndroidManifest.xml</code>: contient les info de packaging de l&#39;app comme les activités existantes, le nom de l&#39;app, l&#39;icône, etc.</li>
+<li><code>app/src/main/AndroidManifest.xml</code>: contient les info de &#34;packaging&#34; de l&#39;app: <ul>
+<li>liste de toutes les <code>Activity</code></li>
+<li>nom de l&#39;app dans le launcher</li>
+<li>icône dans le launcher</li>
+<li>permissions demandées à l&#39;utilisateur</li>
+<li>classe de l&#39;application si on a besoin d&#39;une custom pour faire des initialisations globales par exemple (très souvent utile dans les projets plus complexes)</li>
+<li>...</li>
+</ul>
+</li>
 </ul>
 <aside class="warning"><p>Les packages surlignés en vert contiennent le code de test uniquement: ne vous en occupez pas pour l&#39;instant</p>
 </aside>
-<p>Créez un nouveau package <code>list</code> à l&#39;intérieur votre package source de base (pas à côté !) :</p>
+<p><strong>Créez</strong> un nouveau package <code>list</code> à l&#39;intérieur votre package source de base (pas à côté !) :</p>
 <p><code>clic droit sur 'com.nicoalex.todo' > new > package > tapez 'list'</code></p>
 <p>Vous y mettrez tous les fichiers source (Kotlin) concernant la liste de tâches</p>
 
@@ -96,6 +104,8 @@
 <li>Créer le layout associé <code>fragment_task_list.xml</code> dans <code>res/layout</code></li>
 </ul>
 <aside class="special"><p>vous pouvez aussi utiliser Android Studio pour créer les 2 fichiers à la fois: <code>Clic droit sur le package > New > Fragment > Fragment (Blank)</code>, mais la classe sera remplie de plein de code inutile -&gt; supprimez-le</p>
+</aside>
+<aside class="warning"><p>⚠️ Si jamais vous vous êtes trompé et avez créé un projet <strong>Compose</strong>, l&#39;IDE va probablement importer la mauvaise classe <code>Fragment</code> et vous aurez des warning &#34;deprecated&#34; partout: le plus simple est de recréer le projet à ce stade</p>
 </aside>
 <ul>
 <li>Dans <code>TaskListFragment</code>, overrider la méthode <code>onCreateView(...)</code>: commencez à taper <code>onCrea...</code> et utilisez l&#39;auto-completion de l&#39;IDE pour vous aider (vous pouvez supprimer la ligne <code>super.onCreateView(...)</code>)</li>
@@ -116,7 +126,7 @@
 </ul>
 <pre><code language="language-kotlin" class="language-kotlin">val rootView = inflater.inflate(R.layout.fragment_task_list, container, false)
 </code></pre>
-<aside class="warning"><p>⚠️ Si vous exécutez du code <strong>avant</strong> cette ligne <code>inflate</code>, il va crasher ou ne rien faire car votre vue n&#39;existera pas encore</p>
+<aside class="warning"><p>⚠️ Si vous exécutez du code nécessitant des références à des vues <strong>avant</strong> cette ligne <code>inflate</code>, il va crasher ou ne rien faire car vos vues n&#39;existeront pas encore</p>
 </aside>
 <aside class="special"><p>🧑‍🏫 <code>R</code> est un raccourci signifiant &#34;Resource&#34;: c&#39;est une classe générée automatiquement à partir des dossiers et fichiers créés dans <code>res</code> qui s&#39;utilise comme ceci: <code>R.string.app_name</code>, <code>R.drawable.app_icon</code>, etc... afin de récupérer des ID que l&#39;on utilise dans les fonctions du framework Android (<code>getString</code>, <code>getDrawable</code>, etc...) grace aux noms des resources: pour les fichiers le nom sera toujours le nom du fichier sans l&#39;extension</p>
 </aside>
@@ -135,7 +145,7 @@
         <p>Cette activity va servir de conteneur de fragments:</p>
 <p>Dans <code>activity_main.xml</code>, remplacez la balise <code>TextView</code> par celle ci et adaptez:</p>
 <pre><code language="language-xml" class="language-xml"> &lt;androidx.fragment.app.FragmentContainerView
-    android:name=&#34;com.nicoalex.todo.list.TaskListFragment&#34;
+    android:name=&#34;.list.TaskListFragment&#34;
     android:id=&#34;@+id/fragment_container&#34;
     android:layout_width=&#34;match_parent&#34;
     android:layout_height=&#34;match_parent&#34; /&gt;
@@ -146,7 +156,7 @@
     
       <google-codelab-step label="TaskListAdapter: Création" duration="0">
         <ul>
-<li>Dans un nouveau fichier <code>TaskListAdapter.kt</code>, créez 2 nouvelles classes: <code>TaskListAdapter</code> et <code>TaskViewHolder</code>:</li>
+<li>Créez un nouveau fichier <code>TaskListAdapter.kt</code> avec 2 nouvelles classes: <code>TaskListAdapter</code> et <code>TaskViewHolder</code>:</li>
 </ul>
 <aside class="warning"><p>⚠️ l&#39;IDE va vous signaler un problème ici, c&#39;est normal, on le réglera plus tard</p>
 </aside>
@@ -162,7 +172,7 @@
   }
 }
 </code></pre>
-<aside class="special"><p>🧑‍🏫 Une <a href="../../slides/04%20-%20RecyclerView.html" target="_blank">RecyclerView</a> est un composant Android qui permet d&#39;afficher une liste de données de manière performante et fonctionne avec un <strong>Adapter</strong> qui lui &#34;explique&#34; comment &#34;recycler&#34; en <strong>implémentant</strong> plusieurs méthodes</p>
+<aside class="special"><p>🧑‍🏫 Une <a href="../../slides/04%20-%20RecyclerView.html" target="_blank">RecyclerView</a> est une vue Android qui permet d&#39;afficher une liste de données de manière performante et fonctionne avec un <strong>Adapter</strong> qui lui &#34;explique&#34; comment &#34;recycler&#34; ses éléments enfants: pour cela il faut <strong>implémenter</strong> plusieurs méthodes</p>
 </aside>
 
 
@@ -354,7 +364,24 @@ adapter.submitList(listOf(&#34;Item#1&#34;, &#34;Item #2&#34;))
       <google-codelab-step label="ViewBinding" duration="0">
         <p>Utiliser le <code>ViewBinding</code> (<a href="https://developer.android.com/topic/libraries/view-binding" target="_blank">documentation</a> / <a href="../../slides/03%20-%20Views.html#10" target="_blank">slides</a>) dans <code>TaskListFragment</code>:</p>
 <ul>
-<li>changez le <code>inflate</code> pour récupérer une instance de type <code>XxxBinding</code></li>
+<li>ajoutez la configuration nécessaire dans <code>app/build.gradle.kts</code>:</li>
+</ul>
+<pre><code language="language-kotlin" class="language-kotlin">android {
+    buildFeatures {
+        viewBinding = true
+    }
+}
+</code></pre>
+<aside class="special"><p>À la compilation, des classes seront maintenant générées automatiquement pour chaque layout XML, avec le nom du layout en PascalCase + <code>Binding</code> à la fin: par ex <code>fragment_task_list.xml</code> donnera <code>FragmentTaskListBinding</code></p>
+</aside>
+<ul>
+<li>Faites un <code>Sync Now</code> pour que l&#39;IDE prenne en compte la nouvelle configuration</li>
+<li>Créez une <code>late init var binding: ...Binding</code> en propriété de votre fragment</li>
+</ul>
+<aside class="warning"><p>⚠️ On utilise <code>lateinit</code> ici car on ne peut pas initialiser la variable à sa déclaration: elle sera initialisée dans <code>onCreateView</code> mais doit être accessible dans d&#39;autres méthodes de la classesi vous essayez d&#39;accéder à cette variable avant qu&#39;elle ne soit initialisée, ça va crasher !</p>
+</aside>
+<ul>
+<li>Remplacez le <code>inflate</code> pour initialiser <code>binding</code> et adaptez le code</li>
 <li>remplacez les <code>findViewByIds</code> par des calls direct du genre <code>binding.myViewId</code></li>
 </ul>
 <p>Puis faites pareil pour les <code>ViewHolder</code>: c&#39;est un peu plus complexe, il faudra changer le constructeur pour qu&#39;il prenne un <code>val binding: ItemTaskBinding</code> afin d&#39;y avoir accès dans le corps de la classe et passer <code>binding.root</code> au constructeur parent.</p>
